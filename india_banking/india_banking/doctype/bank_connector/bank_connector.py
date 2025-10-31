@@ -73,7 +73,6 @@ class BankConnector(Document):
 		payment_payload.method = self.get("action", "") or action
 		payment_payload.bulk_transaction = self.bulk_transaction
 		payment_payload.doc.otp = otp
-
 		return payment_payload
 
 	def get_response_details(self, response):
@@ -355,6 +354,7 @@ class BankConnector(Document):
 			frappe.throw("Invalid Request")
 
 	def make_single_request(self, payment_order, summary):
+		frappe.msgprint("ddddddd")
 		url = self.connector_url
 		headers = self.headers
 

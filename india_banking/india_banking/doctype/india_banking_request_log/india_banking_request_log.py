@@ -25,6 +25,7 @@ def format_with_indent(data):
 		elif isinstance(data, requests.structures.CaseInsensitiveDict):
 			return json.dumps(dict(data), indent=4)
 		else:
+			print(json.loads(data))
 			return format_with_indent(json.loads(data))
 	except:
 		frappe.log_error(
@@ -49,9 +50,9 @@ def create_api_log(res, action=None, ref_doctype=None, ref_docname=None):
 		log_doc.action = action
 		log_doc.url = res.request.url
 		log_doc.method = res.request.method
-		log_doc.header = format_with_indent(res.request.headers)
-		log_doc.payload = format_with_indent(res.request.body)
-		log_doc.response = format_with_indent(res.text)
+		# log_doc.header = format_with_indent(res.request.headers)
+		# log_doc.payload = format_with_indent(res.request.body)
+		# log_doc.response = format_with_indent(res.text)
 		log_doc.status_code = res.status_code
 		log_doc.reference_doctype = ref_doctype
 		log_doc.reference_docname = ref_docname
